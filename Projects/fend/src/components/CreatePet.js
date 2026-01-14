@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
+import API_URL from '../config';
 
 const CreatePet = () => {
   const [formData, setFormData] = useState({
@@ -33,7 +34,7 @@ const CreatePet = () => {
 console.error(data);
 console.error(data.name);
     try {
-      const response = await axios.post('http://localhost:5000/api/pets/create', data, {
+      const response = await axios.post(`${API_URL}/api/pets/create`, data, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }

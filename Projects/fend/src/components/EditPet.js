@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import API_URL from '../config';
 import './css/EditPet.css'; // Import the CSS file
 
 const EditPet = () => {
@@ -20,7 +21,7 @@ const EditPet = () => {
 
   const fetchPetDetails = async () => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/pets/${id}`);
+      const response = await axios.get(`${API_URL}/api/pets/${id}`);
       console.error(response.data);
       setPet(response.data);
     } catch (error) {
@@ -53,7 +54,7 @@ const EditPet = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.put(`http://localhost:5000/api/pets/${id}`, pet);
+      await axios.put(`${API_URL}/api/pets/${id}`, pet);
       navigate(`/pet/${id}`);
     } catch (error) {
       console.error('Error updating pet details:', error);

@@ -2,6 +2,7 @@ import React, { useState, useContext, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import { UserContext } from '../contexts/UserContext';
+import API_URL from '../config';
 import './css/LoginPage.css'; // Make sure to create and import the CSS file
 
 const images = [
@@ -33,7 +34,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:5000/api/users/login', formData);
+      const response = await axios.post(`${API_URL}/api/users/login`, formData);
       const { token, user } = response.data;
       localStorage.setItem('token', token);
       console.error("In login", response.data);

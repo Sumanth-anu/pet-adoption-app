@@ -13,7 +13,7 @@ const Pet = () => {
 
   const fetchPets = async () => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/pets?category=${type}`);
+      const response = await axios.get(`${API_URL}/api/pets?category=${type}`);
       setPets(response.data);
     } catch (error) {
       console.error(`Error fetching ${type}s:`, error);
@@ -23,7 +23,7 @@ const Pet = () => {
   const handleAdopt = async (petId) => {
     if (window.confirm(`Are you sure you want to adopt this ${type}?`)) {
       try {
-        await axios.delete(`http://localhost:5000/api/pets/${petId}`);
+        await axios.delete(`${API_URL}/api/pets/${petId}`);
         fetchPets(); // Refresh the pet list after adoption
       } catch (error) {
         console.error(`Error adopting ${type}:`, error);

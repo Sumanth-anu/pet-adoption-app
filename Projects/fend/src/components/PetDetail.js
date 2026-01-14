@@ -10,7 +10,7 @@ const PetDetail = () => {
   useEffect(() => {
     const fetchPet = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/pets/${id}`);
+        const response = await axios.get(`${API_URL}/api/pets/${id}`);
         setPet(response.data);
       } catch (error) {
         console.error('Error fetching pet details', error);

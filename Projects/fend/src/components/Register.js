@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
+import API_URL from '../config';
 import './css/LoginPage.css';
 
 
@@ -16,7 +17,7 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/users/register', formData);
+      await axios.post(`${API_URL}/api/users/register`, formData);
       alert('User registered Sucessfully! Redirecting to login page');
       navigate('/login');
     } catch (error) {
